@@ -1,16 +1,5 @@
 # coding: utf-8
 
-import time
-
-from modules import moduleAco
-from modules import statistiques
-from modules import visualisation
-from modules import csvGestion
-
-from modules.tools import creationDesVilles
-from modules.statistiques import ConfigurationACO
-
-
 """
 Main du projet ACO.
 
@@ -26,7 +15,16 @@ Les autres modules contiennent la logique du programme.
 Le main.py sert principalement à gérer l'interface de l'utilisateur.
 """
 
+# Module
+import time
+from modules import aco
+from modules import statistic
+from modules import visualisation
+from modules import csv_management
+from modules.tools import creationDesVilles
+from modules.statistic import ConfigurationACO
 
+# Fct
 def greek(n: int) -> str:
     """
     Affiche une décoration ASCII basée sur n éléments.
@@ -52,7 +50,7 @@ def greek(n: int) -> str:
     return s
 
 
-def afficherFourmi1() -> None:
+def afficher_fourmi1() -> None:
     """
     Affiche une grande fourmi ASCII.
     """
@@ -75,7 +73,7 @@ def afficherFourmi1() -> None:
     """)
 
 
-def afficherFourmi2() -> None:
+def afficher_fourmi2() -> None:
     """
     Affiche une petite fourmi ASCII.
     """
@@ -96,12 +94,12 @@ def afficherFourmi2() -> None:
     """)
 
 
-def animationDemarrage() -> None:
+def animation_demarrage() -> None:
     """
     Affiche l'écran de démarrage avec une petite animation.
     """
 
-    afficherFourmi1()
+    afficher_fourmi1()
 
     print(greek(9))
 
@@ -122,7 +120,7 @@ def animationDemarrage() -> None:
     time.sleep(0.5)
 
 
-def afficherMenuPrincipal() -> None:
+def afficher_menu_principal() -> None:
     """
     Affiche le menu principal.
     """
@@ -145,7 +143,7 @@ def afficherMenuPrincipal() -> None:
     print("└────────────────────────────────────────────┘")
 
 
-def afficherHelp() -> None:
+def afficher_help() -> None:
     """
     Affiche les informations d'aide du programme.
     """
@@ -223,7 +221,7 @@ def afficherHelp() -> None:
     input()
 
 
-def afficherAPropos() -> None:
+def afficher_a_propos() -> None:
     """
     Affiche les informations générales sur le projet.
     """
@@ -268,7 +266,7 @@ def afficherAPropos() -> None:
     input("\nAppuyez sur Entrée pour revenir au menu...")
 
 
-def lancerSimulation() -> tuple | None:
+def lancer_simulation() -> tuple | None:
     """
     Demande les paramètres à l'utilisateur
     puis lance une simulation ACO.
@@ -282,21 +280,21 @@ def lancerSimulation() -> tuple | None:
     print("SIMULATION ACO".center(64))
     print("*" * 64)
 
-    nombreVilles = int(input("\nNombre de villes : "))
-    nombreFourmis = int(input("Nombre de fourmis : "))
-    nombreIterations = int(input("Nombre d'itérations : "))
+    nombre_villes = int(input("\nNombre de villes : "))
+    nombre_fourmis = int(input("Nombre de fourmis : "))
+    nombre_iterations = int(input("Nombre d'itérations : "))
 
     ALPHA = float(input("ALPHA : "))
     BETA = float(input("BETA : "))
     EVAPORATION = float(input("EVAPORATION : "))
     Q = float(input("Q : "))
 
-    configuration = ConfigurationACO(nombreVilles=nombreVilles, nombreFourmis=nombreFourmis, nombreIterations=nombreIterations, ALPHA=ALPHA, BETA=BETA, EVAPORATION=EVAPORATION, Q=Q)
+    configuration = Configuration_ACO(nombre_villes=nombre_villes, nombre_fourmis=nombre_fourmis, nombre_iterations=nombre_iterations, ALPHA=ALPHA, BETA=BETA, EVAPORATION=EVAPORATION, Q=Q)
 
-    statistiques.verifierConfiguration(configuration)
+    statistic.verifierConfiguration(configuration)
 
     print("\nParamètres sélectionnés :")
-    statistiques.afficherConfiguration(configuration)
+    statistic.afficherConfiguration(configuration)
 
     print("\nGénération des citys...")
 
@@ -421,7 +419,7 @@ def menuCSV() -> None:
 
         if choix == 1:
 
-            donnees = csvGestion.lireCsv()
+            donnees = csv_management.lireCsv()
 
             print("\nDonnées du CSV :")
 
@@ -430,7 +428,7 @@ def menuCSV() -> None:
 
         elif choix == 2:
 
-            csvGestion.sauvegarderCSV(csvGestion.nomFichier)
+            csv_management.sauvegarderCSV(csv_management.nomFichier)
 
             print("\n Sauvegarde effectuée.")
 
@@ -440,7 +438,7 @@ def menuCSV() -> None:
 
             if confirmation.lower() == "o":
 
-                csvGestion.viderCSV(csvGestion.nomFichier)
+                csv_management.viderCSV(csv_management.nomFichier)
 
                 print("\n CSV vidé.")
 
@@ -467,7 +465,7 @@ def main() -> None:
 
     animationDemarrage()
 
-    csvGestion.creeCsv()
+    csv_management.creeCsv()
 
     state: bool = True
     while state:
@@ -496,7 +494,7 @@ def main() -> None:
 
                 pas = float(input("Pas : "))
 
-                resultatStatistique = statistiques.statistic(configuration, choixUser, minimum, maximum, pas)
+                resultatStatistique = statistic.statistic(configuration, choixUser, minimum, maximum, pas)
 
                 if resultatStatistique is not None:
 

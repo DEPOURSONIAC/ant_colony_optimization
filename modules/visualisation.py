@@ -1,17 +1,16 @@
 # coding: utf-8
 
-import matplotlib.pyplot as plt
-
-from .csvGestion import lireColonne
-from . import statistiques
-
-
 """
 Module contenant les fonctions de visualisation des données et des results.
 """
 
+# Modules
+import matplotlib.pyplot as plt
+from .csv_management import lire_colonne
+from . import statistic
 
-def afficherHistorique(historiqueDistance: list[float]) -> None:
+# Functions
+def afficher_historique(historiqueDistance: list[float]) -> None:
     """
     afficherHistorique(historiqueDistance):
 
@@ -278,15 +277,15 @@ if __name__ == "__main__":
     print("       VISUALISATION ACO")
     print("------------------------------")
 
-    configuration = statistiques.ConfigurationACO()
+    configuration = statistic.ConfigurationACO()
 
     try:
 
         # Vérification de la configuration par défaut
-        statistiques.verifierConfiguration(configuration)
+        statistic.verifierConfiguration(configuration)
 
         # Affichage de la configuration
-        statistiques.afficherConfiguration(configuration)
+        statistic.afficherConfiguration(configuration)
 
         print("\nQuel paramètre voulez-vous faire varier ?")
         print("1 - Nombre de fourmis")
@@ -303,7 +302,7 @@ if __name__ == "__main__":
         pas = float(input("Pas : "))
 
         # Lancement des expérimentations
-        resultat = statistiques.statistic(configuration, choixUser, minimum, maximum, pas)
+        resultat = statistic.statistic(configuration, choixUser, minimum, maximum, pas)
 
         if resultat is not None:
 

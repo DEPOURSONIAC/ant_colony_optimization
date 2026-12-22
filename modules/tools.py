@@ -1,154 +1,155 @@
 # coding: utf-8
 
+"""
+Utility module for the Ant Colony Optimization (ACO) algorithm:
+city generation, Euclidean distance calculation, and distance matrix generation.
+"""
+
+# Modules
 import random
 import numpy as np
 
-"""
-Module d’outils pour l’algorithme de colonie de fourmis (ACO) :
-génération des villes, distance euclidienne et matrice des distances.
 
-"""
-
-
-def creationDesVilles(nombreVilles: int = 100, seed: int | None = None) -> dict[int, tuple[int, int]]:
+# Functions
+def generate_cities(number_cities: int = 100, seed: int | None = None) -> dict[int, tuple[int, int]]:
     """
-    creationDesVilles(nombreVilles, seed):
+    generate_cities(number_cities, seed):
 
-        Para :
-            - nombreVilles (int) : nombre de villes à générer (par défaut 100)
-            - seed (int | None) : permet de fixer l'aléatoire (par défaut None)
+        Parameters:
+            - number_cities (int): number of cities to generate (default: 100)
+            - seed (int | None): allows the random generator to be seeded (default: None)
 
-        Création :
-            - boucle de 0 à nombreVilles - 1
-            - génération aléatoire des coordonnées (x, y)
-                - ajout dans le dictionnaire
+        Process:
+            - loop from 0 to number_cities - 1
+            - randomly generate coordinates (x, y)
+            - add each city to the dictionary
 
-    Return :
-        - dictionnaire des villes sous la forme :
-            -{id_ville: (x, y)}
+    Returns:
+        - dictionary containing the cities in the following format:
+            {city_id: (x, y)}
     """
 
-    # Vérification du nombre de villes
-    if nombreVilles < 2:
-        raise ValueError("Le nombre de villes doit être supérieur ou égal à 2.")
+    # Check the number of cities
+    if number_cities < 2:
+        raise ValueError("The number of cities must be at least 2.")
 
-    # 101 * 101 = 10201 coordonnées possibles
-    if nombreVilles > 10201:
-        raise ValueError("Impossible de générer plus de 10201 villes avec cette plage de coordonnées. (Les coordonnées allant de 0 à 100, donc 101 × 101 = 10 201.)")
+    # 101 * 101 = 10,201 possible coordinates
+    if number_cities > 10201:
+        raise ValueError("Cannot generate more than 10,201 cities with this coordinate range. (Coordinates range from 0 to 100, giving 101 x 101 = 10,201 possible positions.)")
 
-    # Pour fixer l'aléatoire si un seed est fourni
+    # Set the random seed if one is provided
     if seed is not None:
         random.seed(seed)
 
-    # Déclaration des variables
-    villes: dict[int, tuple[int, int]] = {}
-    dejaVus: set = set()  # Vérification des doublons avec set() -> fonction native de Python
+    # Variable declarations
+    cities: dict[int, tuple[int, int]] = {}
+    visited_coordinates: set = set()  # Check for duplicate coordinates using Python's built-in set()
 
-    # Création des villes
-    for ville in range(nombreVilles):
+    # Generate cities
+    for city in range(number_cities):
 
-        verifDoublon: bool = True
+        check_duplicate: bool = True
 
-        while verifDoublon:
+        while check_duplicate:
 
-            coordonnees: tuple = (random.randint(0, 100), random.randint(0, 100))
+            coordinates: tuple = (random.randint(0, 100), random.randint(0, 100))
 
-            if coordonnees not in dejaVus:
-                dejaVus.add(coordonnees)
-                villes[ville] = coordonnees
-                verifDoublon = False
+            if coordinates not in visited_coordinates:
+                visited_coordinates.add(coordinates)
+                cities[city] = coordinates
+                check_duplicate = False
 
-    return villes
+    return cities
 
 
-def distanceEuclidienne(villeA: tuple, villeB: tuple) -> float:
+def euclidean_distance(city_a: tuple, city_b: tuple) -> float:
     """
-    distanceEuclidienne():
+    euclidean_distance(city_a, city_b):
 
-        Para :
-            -villeA (tuple) : villeA (tuple) : coordonnées (x, y) de la première ville
-            -villeB (tuple) : villeB (tuple) : coordonnées (x, y) de la deuxième ville
+        Parameters:
+            - city_a (tuple): coordinates (x, y) of the first city
+            - city_b (tuple): coordinates (x, y) of the second city
 
-        Création :
-            - calcul de la différence en x (deltaX)
-            - calcul de la différence en y (deltaY)
-                - on calculte la distance entre la villeA et la villeB
+        Process:
+            - calculate the difference along the x-axis (delta_x)
+            - calculate the difference along the y-axis (delta_y)
+            - calculate the Euclidean distance between city_a and city_b
 
-    Return :
-        - la distance entre les 2 villes (float)
-
-    """
-
-    deltaX: float = villeA[0] - villeB[0]
-    deltaY: float = villeA[1] - villeB[1]
-
-    return float(np.sqrt(deltaX**2 + deltaY**2))
-
-
-def matriceDistanceEuclidienne(villes: dict) -> np.ndarray:
-    """
-    matriceDistanceEuclidienne():
-
-    Par:
-        - villes        (dict) : dictionnaire et dedans il y a les villes avec coordonnées (x, y)
-        - nombreVilles  (int)  : Soit le nombre de ville au total (par défaut nombreVilles = 100)
-
-    Description :
-        1- construit une matrice NxN contenant toutes les distances euclidiennes
-        2- chaque case [i][j] correspond à la distance entre la ville i et la ville j
-        3- la matrice est symétrique (distance(i, j) == distance(j, i))
-        4- la diagonale vaut 0 (distance d’une ville avec elle-même)
-
-    Retour :
-        - matrice numpy (np.ndarray) des distances
-            (de toutes les villes”)
+    Returns:
+        - distance between the two cities (float)
     """
 
-    nombreVilles: int = len(villes)
+    delta_x: float = city_a[0] - city_b[0]
+    delta_y: float = city_a[1] - city_b[1]
 
-    matriceDistance: np.ndarray = np.zeros((nombreVilles, nombreVilles))
+    return float(np.sqrt(delta_x**2 + delta_y**2))
 
-    for i in range(nombreVilles):
-        for j in range(i, nombreVilles):
 
-            villeA = villes[i]
-            villeB = villes[j]
+def distance_matrix(cities: dict) -> np.ndarray:
+    """
+    distance_matrix(cities):
 
-            distance = distanceEuclidienne(villeA, villeB)
+        Parameters:
+            - cities (dict): dictionary containing cities and their coordinates (x, y)
 
-            matriceDistance[i][j] = distance
-            matriceDistance[j][i] = distance
+        Description:
+            1. Builds an NxN matrix containing all Euclidean distances.
+            2. Each element [i][j] represents the distance between city i and city j.
+            3. The matrix is symmetric (distance(i, j) == distance(j, i)).
+            4. The diagonal contains only zeros (distance from a city to itself).
 
-    return matriceDistance
+    Returns:
+        - NumPy array (np.ndarray) containing the distance matrix
+          (distances between all cities).
+    """
+
+    number_cities: int = len(cities)
+
+    distances: np.ndarray = np.zeros((number_cities, number_cities), dtype=np.float64)
+
+    for i in range(number_cities):
+        for j in range(i, number_cities):
+
+            city_a = cities[i]
+            city_b = cities[j]
+
+            distance = euclidean_distance(city_a, city_b)
+
+            distances[i][j] = distance
+            distances[j][i] = distance
+
+    return distances
 
 
 if __name__ == "__main__":
-    # python3 tools.py
+    # python3 -m modules.tools
 
     print("----------TEST----------")
 
-    # Décla des variables
-    villes: dict = {}
-    nombreVilles: int
+    # Variable declarations
+    cities: dict = {}
+    number_cities: int
 
-    # Saisie de l'utilisateur du nombre de villes
-    nombreVilles: int = int(input("Saisir le nombre de villes: "))
+    # Ask the user to enter the number of cities
+    number_cities: int = int(input("Enter the number of cities: "))
 
-    # Création des villes (pour le test)
-    villes = creationDesVilles(nombreVilles)
-    print("\nVilles générées :")
-    print(villes)
+    # Generate cities (for testing purposes)
+    cities = generate_cities(number_cities)
 
-    # Test des distances entre ville0 et ville1
-    print("\nDistance entre ville 0 et 1 :")
-    print(distanceEuclidienne(villes[0], villes[1]))
+    print("\nGenerated cities:")
+    print(cities)
 
-    # matriceDistance
-    print("\nMatrice des distances :")
-    matriceDistance = matriceDistanceEuclidienne(villes)
-    print(matriceDistance)
+    # Test the distance between city 0 and city 1
+    print("\nDistance between city 0 and city 1:")
+    print(euclidean_distance(cities[0], cities[1]))
 
-    # Vérif diagonale
-    print("\nDiagonale (doit être 0) :")
-    for i in range(nombreVilles):
-        print(f"ville {i} -> {matriceDistance[i][i]}")
+    # Generate the distance matrix
+    print("\nDistance matrix:")
+    distances = distance_matrix(cities)
+    print(distances)
+
+    # Check the diagonal (all values should be 0)
+    print("\nDiagonal (should contain only zeros):")
+
+    for i in range(number_cities):
+        print(f"City {i} -> {distances[i][i]}")

@@ -1,109 +1,110 @@
 # coding: utf-8
 
 """
-Main du projet ACO.
+Main module of the ACO project.
 
-Ce fichier permet à l'utilisateur de :
+This file allows the user to:
+    - Run an ACO simulation.
+    - Perform a statistical study.
+    - Visualize results.
+    - Manage the CSV file.
+    - Exit the program.
 
-    - lancer une simulation ACO 
-    - réaliser une étude statistique 
-    - visualiser les résultats 
-    - gérer le fichier CSV 
-    - quitter le programme
-
-Les autres modules contiennent la logique du programme.
-Le main.py sert principalement à gérer l'interface de l'utilisateur.
+Other modules contain the program logic.
+The main.py file is mainly responsible for managing
+the user interface.
 """
 
-# Module
+# Modules
 import time
+
 from modules import aco
 from modules import statistic
-from modules import visualisation
+from modules import visualization
 from modules import csv_management
-from modules.tools import creationDesVilles
-from modules.statistic import ConfigurationACO
 
-# Fct
-def greek(n: int) -> str:
+from modules.tools import generate_cities
+from modules.statistic import ACO_configuration
+
+
+# Functions
+def display_greek_pattern(number: int) -> str:
     """
-    Affiche une décoration ASCII basée sur n éléments.
+    Displays an ASCII decoration based on the given number of elements.
     """
 
-    s = ""
+    pattern = ""
 
-    for _ in range(n):
-        s += "┌───┐ "
+    for _ in range(number):
+        pattern += "┌───┐ "
 
-    s += "\n"
+    pattern += "\n"
 
-    for _ in range(n):
-        s += "│ ┌─┘ "
+    for _ in range(number):
+        pattern += "│ ┌─┘ "
 
-    s += "\n"
+    pattern += "\n"
 
-    for _ in range(n):
-        s += "┘ └───"
+    for _ in range(number):
+        pattern += "┘ └───"
 
-    s += "\n"
+    pattern += "\n"
 
-    return s
+    return pattern
 
 
-def afficher_fourmi1() -> None:
+def display_large_ant() -> None:
     """
-    Affiche une grande fourmi ASCII.
+    Displays a large ASCII ant.
     """
 
     print(r"""
                       ,
-      _,-'\   /|   .    .    /`.
-  _,-'     \_/_|_  |\   |`. /   `._,--===--.__
- ^       _/"/  " \ : \__|_ /.   ,'    :.  :. .`-._
-        // ^   /7 t'""    "`-._/ ,'\   :   :  :  .`.
-        Y      L/ )\         ]],'   \  :   :  :   : `.
-        |        /  `.n_n_n,','\_    \ ;   ;  ;   ;  _>
-        |__    ,'     |  \`-'    `-.__\_______.==---'
-       //  `""\\      |   \            \
-       \|     |/      /    \            \
-                     /     |             `.
-                    /      |               ^
-                   ^       |
+       _,-'\   /|   .    .    /`.
+   _,-'     \_/_|_  |\   |`. /   `._,--===--.__
+  ^       _/"/  " \ : \__|_ /.   ,'    :.  :. .`-._
+         // ^   /7 t'""    "`-._/ ,'\   :   :  :  .`.
+         Y      L/ )\         ]],'   \  :   :  :   : `.
+         |        /  `.n_n_n,','\_    \ ;   ;  ;   ;  _>
+         |__    ,'     |  \`-'    `-.__\_______.==---'
+        //  `""\\      |   \            \
+        \|     |/      /    \            \
+                      /     |             `.
+                     /      |               ^
+                    ^       |
                            ^
     """)
 
 
-def afficher_fourmi2() -> None:
+def display_small_ant() -> None:
     """
-    Affiche une petite fourmi ASCII.
+    Displays a small ASCII ant.
     """
 
     print(r"""
-
  \       /
-  \     /  
-   \.-./ 
-  (o\^/o)  _   _   _     __
-   ./ \.\ ( )-( )-( ) .-'  '-.
-    {-} \(//  ||   \\/ (   )) '-.
-         //-__||__.-\\.       .-'
-        (/    ()     \)'-._.-'
-        ||    ||      \\
-       ('    ('       ')
-
+  \     /
+   \.-./
+   (o\^/o)  _   _   _     __
+    ./ \.\ ( )-( )-( ) .-'  '-.
+     {-} \(//  ||   \\/ (   )) '-.
+          //-__||__.-\\.       .-'
+         (/    ()     \)'-._.-'
+         ||    ||      \\
+        ('    ('       ')
     """)
 
 
-def animation_demarrage() -> None:
+def display_startup_animation() -> None:
     """
-    Affiche l'écran de démarrage avec une petite animation.
+    Displays the startup screen with a small animation.
     """
 
-    afficher_fourmi1()
+    display_large_ant()
 
-    print(greek(9))
+    print(display_greek_pattern(9))
 
-    print("Initialisation de la colonie de fourmis", end="", flush=True) # end = évite le retour à la ligne et flush = éviter le buffer (le tampon/ que le texte reste en attente)
+    print("Initializing the ant colony", end="", flush=True)
 
     for _ in range(3):
         time.sleep(0.5)
@@ -114,195 +115,197 @@ def animation_demarrage() -> None:
     time.sleep(0.5)
 
     print("_" * 32)
-    print("ANT COLONY OPTIMISATION".center(32))
+    print("ANT COLONY OPTIMIZATION".center(32))
     print("_" * 32)
 
     time.sleep(0.5)
 
 
-def afficher_menu_principal() -> None:
+def display_main_menu() -> None:
     """
-    Affiche le menu principal.
+    Displays the main menu.
     """
 
     print("\n")
-    print(greek(5))
+    print(display_greek_pattern(5))
 
     print("┌────────────────────────────────────────────┐")
-    print("│             MENU PRINCIPAL                 │")
+    print("│                 MAIN MENU                  │")
     print("├────────────────────────────────────────────┤")
     print("│                                            │")
-    print("│  [1]  Lancer une simulation ACO            │")
-    print("│  [2]  Faire une étude statistique          │")
-    print("│  [3]  Visualiser les résultats             │")
-    print("│  [4]  Gestion du fichier CSV               │")
-    print("│  [8]  À propos du projet                   │")
-    print("│  [9]  Aide                                 │")
-    print("│  [0]  Quitter                              │")
+    print("│  [1]  Run an ACO simulation                │")
+    print("│  [2]  Perform a statistical study          │")
+    print("│  [3]  Visualize results                    │")
+    print("│  [4]  Manage the CSV file                  │")
+    print("│  [8]  About the project                    │")
+    print("│  [9]  Help                                 │")
+    print("│  [0]  Exit                                 │")
     print("│                                            │")
     print("└────────────────────────────────────────────┘")
 
 
-def afficher_help() -> None:
+def display_help() -> None:
     """
-    Affiche les informations d'aide du programme.
+    Displays the program help information.
     """
+
     print("\n" + "*" * 64)
-    print("AIDE".center(64))
+    print("HELP".center(64))
     print("*" * 64)
 
     print("""
-    L'ANT COLONY OPTIMIZATION (ACO) est un algorithme
-    d'optimisation inspiré du comportement des fourmis.
+    ANT COLONY OPTIMIZATION (ACO) is an optimization algorithm
+    inspired by the behavior of ants.
 
-    UTILISATION DU PROGRAMME
-    ------------------------
+    PROGRAM USAGE
+    -------------
 
-    [1] Simulation ACO
-        Lance une simulation avec les paramètres choisis :
-        - Nombre de villes
-        - Nombre de fourmis
-        - Nombre d'itérations
+    [1] ACO Simulation
+        Runs a simulation using the selected parameters:
+        - Number of cities
+        - Number of ants
+        - Number of iterations
         - ALPHA
         - BETA
         - EVAPORATION
         - Q
 
-    [2] Étude statistique
-        Permet de faire varier un paramètre afin d'observer
-        son influence sur les performances de l'algorithme.
+    [2] Statistical Study
+        Allows you to vary one parameter in order to observe
+        its influence on the algorithm's performance.
 
-    [3] Visualisation
-        Permet d'afficher les résultats sous différentes formes :
+    [3] Visualization
+        Allows you to display results in different forms:
         - Distance
-        - Temps d'exécution
-        - Influence du nombre de fourmis
-        - Influence de ALPHA
-        - Influence de BETA
-        - Influence de l'évaporation
-        - Meilleur chemin
-        - Historique de l'algorithme
+        - Execution time
+        - Influence of the number of ants
+        - Influence of ALPHA
+        - Influence of BETA
+        - Influence of evaporation
+        - Best path
+        - Algorithm history
 
-    [4] Gestion CSV
-        Permet de :
-        - Lire les données enregistrées
-        - Sauvegarder le fichier CSV
-        - Vider le fichier CSV
+    [4] CSV Management
+        Allows you to:
+        - Read recorded data
+        - Save the CSV file
+        - Clear the CSV file
 
-    PARAMÈTRES ACO
+    ACO PARAMETERS
     --------------
 
     ALPHA
-        Influence l'importance des phéromones.
+        Controls the importance of pheromone trails.
 
     BETA
-        Influence l'importance de la distance heuristique.
+        Controls the importance of heuristic distance.
 
     EVAPORATION
-        Détermine la vitesse à laquelle les phéromones disparaissent.
+        Determines how quickly pheromones disappear.
 
     Q
-        Quantité de phéromone déposée par les fourmis.
+        Amount of pheromone deposited by ants.
 
-    NOMBRE DE FOURMIS
-        Nombre de fourmis utilisées à chaque itération.
+    NUMBER OF ANTS
+        Number of ants used at each iteration.
 
-    NOMBRE D'ITÉRATIONS
-        Nombre de fois où l'algorithme répète son processus.
+    NUMBER OF ITERATIONS
+        Number of times the algorithm repeats its process.
 
-    CONSEIL
-    -------
-    Pour obtenir des résultats pertinents, évitez de modifier
-    tous les paramètres en même temps lors d'une étude statistique.
+    TIP
+    ---
+    To obtain meaningful results, avoid changing
+    all parameters simultaneously during a statistical study.
 
-    Appuyez sur Entrée pour revenir au menu principal.
+    Press Enter to return to the main menu.
     """)
 
     input()
 
 
-def afficher_a_propos() -> None:
+def display_about() -> None:
     """
-    Affiche les informations générales sur le projet.
+    Displays general information about the project.
     """
+
     print("\n" + "*" * 64)
-    print("À PROPOS DU PROJET".center(64))
+    print("ABOUT THE PROJECT".center(64))
     print("*" * 64)
 
     print("""
     ANT COLONY OPTIMIZATION
     -----------------------
 
-    Projet d'implémentation d'un algorithme Ant Colony Optimization.
+    Project implementing an Ant Colony Optimization algorithm.
 
-    OBJECTIF
-    --------
-    Résoudre un problème de recherche de chemin optimal entre
-    plusieurs villes en utilisant le comportement collectif
-    d'une colonie de fourmis.
+    OBJECTIVE
+    ---------
+    Solve an optimal path-finding problem between
+    several cities using the collective behavior
+    of an ant colony.
 
-    ORGA
+    ORGANIZATION
     ------------
-    Le projet est organisé en plusieurs modules :
+    The project is organized into several modules:
 
-    - moduleAco       : algorithme ACO
-    - statistiques    : études statistiques
-    - visualisation   : graphiques et visualisations
-    - csvGestion      : gestion des données CSV
-    - tools           : fonctions utilitaires
-    - main.py         : interface utilisateur
+    - aco              : ACO algorithm
+    - statistic        : Statistical studies
+    - visualization    : Graphs and visualizations
+    - csv_management   : CSV data management
+    - tools            : Utility functions
+    - main.py          : User interface
 
     TECHNOLOGIES
     ------------
     Python
     CSV
     Matplotlib
-    Algorithmes d'optimisation
+    Optimization algorithms
 
-    Le fichier main.py sert principalement à gérer
-    l'interaction avec l'utilisateur.
-""")
+    The main.py file is mainly responsible for
+    managing user interaction.
+    """)
 
-    input("\nAppuyez sur Entrée pour revenir au menu...")
+    input("\nPress Enter to return to the menu...")
 
 
-def lancer_simulation() -> tuple | None:
+def run_simulation() -> tuple | None:
     """
-    Demande les paramètres à l'utilisateur
-    puis lance une simulation ACO.
+    Requests simulation parameters from the user
+    and then runs an ACO simulation.
 
-    Retour :
-        - résultat de ACO
-        - None en cas d'erreur
+    Returns:
+        - ACO simulation results.
+        - None if an error occurs.
     """
 
     print("\n" + "*" * 64)
-    print("SIMULATION ACO".center(64))
+    print("ACO SIMULATION".center(64))
     print("*" * 64)
 
-    nombre_villes = int(input("\nNombre de villes : "))
-    nombre_fourmis = int(input("Nombre de fourmis : "))
-    nombre_iterations = int(input("Nombre d'itérations : "))
+    number_of_cities = int(input("\nNumber of cities: "))
+    number_of_ants = int(input("Number of ants: "))
+    number_of_iterations = int(input("Number of iterations: "))
 
-    ALPHA = float(input("ALPHA : "))
-    BETA = float(input("BETA : "))
-    EVAPORATION = float(input("EVAPORATION : "))
-    Q = float(input("Q : "))
+    alpha = float(input("ALPHA: "))
+    beta = float(input("BETA: "))
+    evaporation = float(input("EVAPORATION: "))
+    q = float(input("Q: "))
 
-    configuration = Configuration_ACO(nombre_villes=nombre_villes, nombre_fourmis=nombre_fourmis, nombre_iterations=nombre_iterations, ALPHA=ALPHA, BETA=BETA, EVAPORATION=EVAPORATION, Q=Q)
+    configuration = ACO_configuration(number_of_cities=number_of_cities, number_of_ants=number_of_ants, number_of_iterations=number_of_iterations, alpha=alpha, beta=beta, evaporation=evaporation, q=q)
 
-    statistic.verifierConfiguration(configuration)
+    statistic.validate_configuration(configuration)
 
-    print("\nParamètres sélectionnés :")
-    statistic.afficherConfiguration(configuration)
+    print("\nSelected parameters:")
+    statistic.display_configuration(configuration)
 
-    print("\nGénération des citys...")
+    print("\nGenerating cities...")
 
-    villes = creationDesVilles(nombreVilles)
+    cities = generate_cities(number_of_cities)
 
-    print("Villes générées.")
+    print("Cities generated.")
 
-    print("\n Lancement de la colonie", end="", flush=True)
+    print("\nStarting the colony", end="", flush=True)
 
     for _ in range(3):
         time.sleep(0.4)
@@ -310,245 +313,257 @@ def lancer_simulation() -> tuple | None:
 
     print("\n\t")
 
-    chemin, distance, tempsExecution, historiqueDistance = moduleAco.ACO(villes, nombreFourmis, nombreIterations, ALPHA, BETA, EVAPORATION, Q)
+    path, distance, execution_time, distance_history = aco.ACO(cities, number_of_ants, number_of_iterations, alpha, beta, evaporation, q)
 
     print("\n" + "+" * 64)
-    print("RÉSULTAT".center(64))
+    print("RESULT".center(64))
     print("+" * 64)
 
     print(f"Distance : {distance}")
-    print(f"Temps    : {tempsExecution} s")
-    print(f"Chemin   : {chemin}")
+    print(f"Time     : {execution_time} s")
+    print(f"Path     : {path}")
 
-    return chemin, distance, tempsExecution, historiqueDistance, villes
+    return path, distance, execution_time, distance_history, cities
 
 
-def menuVisualisation(resultat: tuple | None) -> None:
+def visualization_menu(result: tuple | None) -> None:
     """
-    Menu permettant de choisir une visualisation.
+    Menu allowing the user to select a visualization.
 
-    Paramètre :
-        resultat :
-            résultat d'une simulation ACO.
+    Parameters:
+        result:
+            Results of an ACO simulation.
     """
 
-    state: bool = True
-    while state:
+    running = True
+
+    while running:
 
         print("\n")
         print("┌──────────────────────────────────────────────┐")
-        print("│              VISUALISATION                   │")
+        print("│                VISUALIZATION                 │")
         print("├──────────────────────────────────────────────┤")
-        print("│ [1] Courbe de distance                       │")
-        print("│ [2] Temps d'exécution                        │")
-        print("│ [3] Influence des fourmis                    │")
-        print("│ [4] Influence de ALPHA                       │")
-        print("│ [5] Influence de BETA                        │")
-        print("│ [6] Influence de l'évaporation               │")
-        print("│ [7] Meilleur chemin                           │")
-        print("│ [8] Historique ACO                            │")
-        print("│ [0] Retour                                    │")
+        print("│ [1] Distance curve                           │")
+        print("│ [2] Execution time                            │")
+        print("│ [3] Influence of ants                         │")
+        print("│ [4] Influence of ALPHA                        │")
+        print("│ [5] Influence of BETA                         │")
+        print("│ [6] Influence of evaporation                  │")
+        print("│ [7] Best path                                 │")
+        print("│ [8] ACO history                               │")
+        print("│ [0] Return                                    │")
         print("└──────────────────────────────────────────────┘")
 
-        choix = int(input("\nVotre choix : "))
+        choice = int(input("\nYour choice: "))
 
-        if choix == 1:
-            visualisation.afficherDistance()
+        if choice == 1:
+            visualization.display_distance()
 
-        elif choix == 2:
-            visualisation.afficherTemps()
+        elif choice == 2:
+            visualization.display_execution_time()
 
-        elif choix == 3:
-            visualisation.afficherFourmis()
+        elif choice == 3:
+            visualization.display_ants()
 
-        elif choix == 4:
-            visualisation.afficherAlpha()
+        elif choice == 4:
+            visualization.display_alpha()
 
-        elif choix == 5:
-            visualisation.afficherBeta()
+        elif choice == 5:
+            visualization.display_beta()
 
-        elif choix == 6:
-            visualisation.afficherEvaporation()
+        elif choice == 6:
+            visualization.display_evaporation()
 
-        elif choix == 7:
+        elif choice == 7:
 
-            if resultat is None:
-                print("\n Aucune simulation disponible.")
-
-            else:
-                chemin, _, _, _, villes = resultat
-
-                visualisation.afficherGraphe(villes, chemin)
-
-        elif choix == 8:
-
-            if resultat is None:
-                print("\n Aucune simulation disponible.")
+            if result is None:
+                print("\nNo simulation available.")
 
             else:
-                _, _, _, historiqueDistance, _ = resultat
+                path, _, _, _, cities = result
 
-                visualisation.afficherHistorique(historiqueDistance)
+                visualization.display_graph(cities, path)
 
-        elif choix == 0:
-            state = False
+        elif choice == 8:
+
+            if result is None:
+                print("\nNo simulation available.")
+
+            else:
+                _, _, _, distance_history, _ = result
+
+                visualization.display_history(distance_history)
+
+        elif choice == 0:
+            running = False
 
         else:
-            print("\n Choix invalide. Erreur.")
+            print("\nInvalid choice.")
 
 
-def menuCSV() -> None:
+def csv_menu() -> None:
     """
-    Menu de gestion du fichier CSV.
+    Menu for managing the CSV file.
     """
 
-    state: bool = True
-    while state:
+    running = True
+
+    while running:
 
         print("\n")
         print("┌─────────────────────────────────────────────┐")
-        print("│                GESTION CSV                  │")
+        print("│                 CSV MANAGEMENT              │")
         print("├─────────────────────────────────────────────┤")
-        print("│ [1] Lire les données                        │")
-        print("│ [2] Sauvegarder le CSV                      │")
-        print("│ [3] Vider le CSV                            │")
-        print("│ [0] Retour                                  │")
+        print("│ [1] Read data                               │")
+        print("│ [2] Back up CSV                             │")
+        print("│ [3] Clear CSV                               │")
+        print("│ [0] Return                                  │")
         print("└─────────────────────────────────────────────┘")
 
-        choix = int(input("\nVotre choix : "))
+        choice = int(input("\nYour choice: "))
 
-        if choix == 1:
+        if choice == 1:
 
-            donnees = csv_management.lireCsv()
+            data = csv_management.read_csv()
 
-            print("\nDonnées du CSV :")
+            print("\nCSV data:")
 
-            for ligne in donnees:
-                print(ligne)
+            for row in data:
+                print(row)
 
-        elif choix == 2:
+        elif choice == 2:
 
-            csv_management.sauvegarderCSV(csv_management.nomFichier)
+            csv_management.backup_csv(csv_management.CSV_FILE)
 
-            print("\n Sauvegarde effectuée.")
+            print("\nBackup completed.")
 
-        elif choix == 3:
+        elif choice == 3:
 
-            confirmation = input("\n Vider le CSV ? [o/n] : ")
+            confirmation = input("\nClear the CSV file? [y/n]: ")
 
-            if confirmation.lower() == "o":
+            if confirmation.lower() == "y":
 
-                csv_management.viderCSV(csv_management.nomFichier)
+                csv_management.clear_csv(csv_management.CSV_FILE)
 
-                print("\n CSV vidé.")
+                print("\nCSV file cleared.")
 
             else:
+                print("\nOperation cancelled.")
 
-                print("\nOpération annulée.")
-
-        elif choix == 0:
-            state = False
+        elif choice == 0:
+            running = False
 
         else:
-            print("\n Choix invalide. Erreur.")
+            print("\nInvalid choice.")
 
 
 def main() -> None:
     """
-    Fonction principale du programme.
+    Main program function.
 
-    Le programme reste dans une boucle jusqu'à ce
-    que l'utilisateur choisisse de quitter.
+    The program remains in a loop until the user
+    chooses to exit.
     """
 
-    resultat = None
+    result = None
 
-    animationDemarrage()
+    display_startup_animation()
 
-    csv_management.creeCsv()
+    csv_management.create_csv()
 
-    state: bool = True
-    while state:
+    running = True
 
-        afficherMenuPrincipal()
+    while running:
+
+        display_main_menu()
 
         try:
 
-            choix = int(input("\nVotre choix : "))
+            choice = int(input("\nYour choice: "))
 
-            if choix == 1:
+            if choice == 1:
 
-                resultat = lancerSimulation()
+                result = run_simulation()
 
-            elif choix == 2:
+            elif choice == 2:
 
-                configuration = ConfigurationACO(nombreVilles = int(input("\nNombre de villes : ")))
+                configuration = ACO_configuration(number_of_cities=int(input("\nNumber of cities: ")))
 
-                print("""\nParamètre à faire varier :\n\t[1] Nombre de fourmis\n\t[2] Nombre d'itérations\n\t[3] ALPHA\n\t[4] BETA\n\t[5] EVAPORATION\n\t[6] Q""")
+                print("""
+                    Parameter to vary:
+                        [1] Number of ants
+                        [2] Number of iterations
+                        [3] ALPHA
+                        [4] BETA
+                        [5] EVAPORATION
+                        [6] Q
+                """)
 
-                choixUser = int(input("\nParamètre à faire varier : "))
+                parameter_choice = int(input("\nParameter to vary: "))
 
-                minimum = float(input("Valeur minimum : "))
+                minimum = float(input("Minimum value: "))
 
-                maximum = float(input("Valeur maximum : "))
+                maximum = float(input("Maximum value: "))
 
-                pas = float(input("Pas : "))
+                step = float(input("Step: "))
 
-                resultatStatistique = statistic.statistic(configuration, choixUser, minimum, maximum, pas)
+                statistical_result = statistic.run_statistics(configuration, parameter_choice, minimum, maximum, step)
 
-                if resultatStatistique is not None:
+                if statistical_result is not None:
 
-                    cheminFinal, distanceFinal, villes, historiqueFinal = resultatStatistique
+                    best_path, best_distance, cities, best_history = statistical_result
 
-                    resultat = (cheminFinal, distanceFinal,None, historiqueFinal, villes)
+                    result = (best_path, best_distance, None, best_history, cities)
 
-                    print("\n\tMeilleur résultat de l'étude :")
-                    print(f"Distance : {distanceFinal}")
-                    print(f"Chemin   : {cheminFinal}")
+                    print("\nBest result of the study:")
+                    print(f"Distance : {best_distance}")
+                    print(f"Path     : {best_path}")
 
-            elif choix == 3:
+            elif choice == 3:
 
-                menuVisualisation(resultat)
+                visualization_menu(result)
 
-            elif choix == 4:
+            elif choice == 4:
 
-                menuCSV()
+                csv_menu()
 
-            elif choix == 8:
-                afficherAPropos()
+            elif choice == 8:
 
-            elif choix == 9:
-                afficherHelp()
+                display_about()
 
-            elif choix == 0:
+            elif choice == 9:
+
+                display_help()
+
+            elif choice == 0:
 
                 print("\n")
-                afficherFourmi2()
+                display_small_ant()
 
                 print("Simulation OVER...")
 
                 time.sleep(1)
 
-                print("\nMerci d'avoir utilisé ACO, à bientôt...")
-                print(greek(5))
+                print("\nThank you for using ACO. See you soon!")
+                print(display_greek_pattern(5))
 
-                state = False
+                running = False
 
             else:
 
-                print("\n Choix invalide.")
+                print("\nInvalid choice.")
 
-        except ValueError as erreur:
+        except ValueError as error:
 
-            print(f"\nErreur : {erreur}")
+            print(f"\nError: {error}")
 
         except KeyboardInterrupt:
 
-            print("\n\n Programme interrompu.")
-            state = False
+            print("\n\nProgram interrupted.")
+            running = False
 
 
 if __name__ == "__main__":
-    # python3 main.py
+    # python3 main.py
 
     main()

@@ -14,7 +14,7 @@ from .tools import generate_cities
 
 # Class
 @dataclass
-class ACOConfiguration:
+class ACO_configuration:
     """
     Configuration for an ACO simulation.
 
@@ -32,7 +32,7 @@ class ACOConfiguration:
     q: float = 100.0
 
 
-def validate_configuration(configuration: ACOConfiguration) -> None:
+def validate_configuration(configuration: ACO_configuration) -> None:
     """
     Validates the simulation configuration.
 
@@ -62,7 +62,7 @@ def validate_configuration(configuration: ACOConfiguration) -> None:
         raise ValueError("Q must be greater than 0.")
 
 
-def display_configuration(configuration: ACOConfiguration) -> None:
+def display_configuration(configuration: ACO_configuration) -> None:
     """
     Displays the parameters used for the simulation.
     """
@@ -80,18 +80,12 @@ def display_configuration(configuration: ACOConfiguration) -> None:
     print(f"Q                      : {configuration.q}")
 
 
-def run_statistics(
-    configuration: ACOConfiguration,
-    parameter_choice: int,
-    minimum: float,
-    maximum: float,
-    step: float
-) -> tuple[list[int] | None, float, dict, list[float] | None]:
+def run_statistics(configuration: ACO_configuration, parameter_choice: int, minimum: float, maximum: float, step: float) -> tuple[list[int] | None, float, dict, list[float] | None]:
     """
     Runs several ACO simulations while varying a single parameter.
 
     Parameters:
-        configuration (ACOConfiguration): Base ACO configuration.
+        configuration (ACO_configuration): Base ACO configuration.
         parameter_choice (int): Parameter to vary.
         minimum (float): Minimum value to test.
         maximum (float): Maximum value to test.
@@ -164,28 +158,12 @@ def run_statistics(
                 q = value
 
         # Validate the modified configuration.
-        test_configuration = ACOConfiguration(
-            configuration.number_of_cities,
-            number_of_ants,
-            number_of_iterations,
-            alpha,
-            beta,
-            evaporation,
-            q
-        )
+        test_configuration = ACO_configuration(configuration.number_of_cities, number_of_ants, number_of_iterations, alpha, beta, evaporation, q)
 
         validate_configuration(test_configuration)
 
         # Run the ACO simulation.
-        path, distance, execution_time, distance_history = aco.ACO(
-            cities,
-            number_of_ants,
-            number_of_iterations,
-            alpha,
-            beta,
-            evaporation,
-            q
-        )
+        path, distance, execution_time, distance_history = aco.ACO(cities, number_of_ants, number_of_iterations, alpha, beta, evaporation, q)
 
         if distance < best_distance:
             best_path = path
@@ -198,17 +176,7 @@ def run_statistics(
         print(f"Execution time: {execution_time}")
 
         # Save the simulation results to the CSV file.
-        csv_management.append_csv(
-            configuration.number_of_cities,
-            number_of_ants,
-            number_of_iterations,
-            alpha,
-            beta,
-            q,
-            evaporation,
-            distance,
-            execution_time
-        )
+        csv_management.append_csv(configuration.number_of_cities, number_of_ants, number_of_iterations, alpha, beta, q, evaporation, distance, execution_time)
 
         value += step
 
@@ -216,11 +184,11 @@ def run_statistics(
 
 
 if __name__ == "__main__":
-    # Run with: python -m modules.statistics
+    # python3 -m modules.statistic
 
     print("Simulation / Test\n")
 
-    configuration = ACOConfiguration()
+    configuration = ACO_configuration()
 
     try:
 
@@ -242,13 +210,7 @@ if __name__ == "__main__":
         maximum = float(input("Maximum value: "))
         step = float(input("Step: "))
 
-        result = run_statistics(
-            configuration,
-            parameter_choice,
-            minimum,
-            maximum,
-            step
-        )
+        result = run_statistics(configuration, parameter_choice, minimum, maximum, step)
 
         if result is not None:
 

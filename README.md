@@ -1,141 +1,155 @@
-# AntColonyOptimization (ACO)
+# Ant Colony Optimization (ACO)
 
-## Projet et présentation de celui-ci.
-Le projet **Ant Colony Optimization (ACO)** est une simulation du comportement des fourmis.
+## Project Overview
 
-Le but est de résoudre des problèmes d’optimisation (comme trouver le chemin le plus court entre plusieurs villes ou le meilleur chemin pour envoyer des paquets IP avec RIP/ OSPF (Réseaux)) en imitant la nature :
-- les fourmis déposent des phéromones pour guider les autres.
+The **Ant Colony Optimization (ACO)** project is a simulation inspired by the behavior of ants.
 
-Le projet permet de trouver une bonne solution
-au problème du voyageur de commerce (TSP).
+The goal is to solve optimization problems (such as finding the shortest path between several cities or finding the best route for forwarding IP packets using RIP/OSPF in networking) by imitating nature:
 
----
+- Ants deposit pheromones to guide other ants.
 
-## Idée générale
-
-Voici le fonctionnement :
-- Chaque fourmi explore un réseau de points/ noeuds (villes)
-- Elle choisit ses chemins en fonction :
-  des phéromones (expérience d'une autre fourmi)
-  de la distance
-- Les bons chemins sont renforcés
-- Les mauvais chemins disparaissent avec le temps (car il y a moins de phéromones)
-
-Le système converge vers un truc correcte.
+The project aims to find a good solution to the **Travelling Salesman Problem (TSP)**.
 
 ---
 
-## Fonctionnement
-a. Création du graphe (villes + distances)  
-b. Initialisation des fourmis  
-c. Chaque fourmi construit un chemin  
-d. Calcul de la qualité du chemin  
-e. MAJ des phéromones  
-f. Répétition sur plusieurs itérations  
-g. Récupération du meilleur chemin  
+## General Idea
+
+The algorithm works as follows:
+
+- Each ant explores a network of points/nodes (cities).
+- It chooses its paths based on:
+  - Pheromones (the experience gained by other ants).
+  - Distance.
+- Good paths are reinforced.
+- Bad paths gradually disappear over time due to pheromone evaporation.
+
+The system gradually converges towards a good solution.
 
 ---
 
-## Paramètres mathématiques
-- **α (alpha)** -> importance des phéromones (mémoire du système)
-- **β (beta)** -> importance de la distance
-- **évaporation** -> disparition des phéromones avec le temps
-- **nombre de fourmis** -> intensité de l’exploration
-- **nombre d’itérations** -> durée de convergence / temps de calcul
+## How It Works
+
+a. Graph creation (cities and distances)  
+b. Ant initialization  
+c. Each ant constructs a path  
+d. Path quality evaluation  
+e. Pheromone update  
+f. Repetition over multiple iterations  
+g. Retrieval of the best path  
 
 ---
 
-## Organisation du projet ACO
+## Mathematical Parameters
 
-### main.py (point d’entrée)
-- Lance toute la simulation
-- Appelle les différents modules
-- Affiche les résultats finaux
-
----
-
-### moduleAco.py (logique ACO)
-- Calcul des probas sur les chemins
-- Mise à jour des phéromones
-- Construction des chemins
-
-C’est le cerveau/ le coeur de l’algorithme.
+- **α (alpha)** -> Importance of pheromones (system memory).
+- **β (beta)** -> Importance of distance.
+- **Evaporation rate** -> Pheromone decay over time.
+- **Number of ants** -> Exploration intensity.
+- **Number of iterations** -> Convergence duration / computation time.
 
 ---
 
-### tools.py (outils)
-- Calcul des distances entre villes
-- Gestion des matrices
-- Fonctions utilitaires
+## ACO Project Structure
 
-Sert à simplifier le code principal.
+### main.py (Entry Point)
 
----
-
-### csvGestion.py
-- Création du fichier CSV
-- Ajout des résultats d’expérimentations
-- Lecture des données
-
-Permet de stocker et réutiliser les résultats de simulation.
+- Starts the entire simulation.
+- Calls the different modules.
+- Displays the final results.
 
 ---
 
-### statistiques.py 
-- Lancement de plusieurs tests automatiques
-- Variation des paramètres ( nombre de fourmis, itérations etc...)
-- Appel de l’ACO en boucle
-- Génération des données pour analyse
-  
+### moduleAco.py (ACO Logic)
+
+- Calculates path probabilities.
+- Updates pheromone levels.
+- Constructs paths.
+
+This is the brain/core of the algorithm.
+
 ---
 
-### visualisation.py 
-- Lecture du CSV
-- Génération des graphiques avec Matplotlib
-- Visualisation des performances (distance / temps / paramètres)
+### tools.py (Utilities)
 
-Permet d’interpréter les résultats.
+- Calculates distances between cities.
+- Handles matrices.
+- Provides utility functions.
+
+It helps simplify the main code.
+
+---
+
+### csvGestion.py (CSV Management)
+
+- Creates the CSV file.
+- Appends experiment results.
+- Reads stored data.
+
+It allows simulation results to be stored and reused.
+
+---
+
+### statistiques.py (Statistics)
+
+- Runs multiple automated tests.
+- Varies parameters (number of ants, iterations, etc.).
+- Calls the ACO algorithm in a loop.
+- Generates data for analysis.
+
+---
+
+### visualisation.py (Visualization)
+
+- Reads data from the CSV file.
+- Generates charts using Matplotlib.
+- Displays performance metrics (distance / execution time / parameters).
+
+It helps interpret the results.
 
 ---
 
 ### README.md
-- Présentation du projet
-- Explication rapide du fonctionnement
-- Architecture globale
-- Instructions pour lancer le programme
 
-Le but est d’expliquer le projet et comment il est structuré.
+- Project overview.
+- Brief explanation of how it works.
+- Overall architecture.
+- Instructions for running the program.
 
----
-
-## Outils que j'utilise
-- **Python** -> langage principal
-- **NumPy** -> calculs rapides sur matrices
-- **Matplotlib** -> visualisation des chemins et résultats
-- **CSV** -> stockage des résultats d’expérimentations
-- (optionnel) interface graphique avec Tkinter ou Pygame( si j'ai le temps)
+Its purpose is to explain the project and how it is structured.
 
 ---
 
-## Objectifs
-- Simuler un système intelligent inspiré de la nature
-- Capter un algorithme d’opti
-- Résoudre un problème complexe ( genre TSP/ voyageur du commerce)
+## Technologies Used
+
+- **Python** -> Main programming language.
+- **NumPy** -> Fast matrix computations.
+- **Matplotlib** -> Path and results visualization.
+- **CSV** -> Experiment data storage.
+- **Optional:** Graphical interface using Tkinter or Pygame (if time permits).
 
 ---
 
-## Cas concrets
-- Optimisation de chemins (GPS, livraison)
-- Réseaux télécom (routage)
-  > Je me permets de mettre routage car je suis en R&T XD
-- Logistique
-- Intelligence artificielle (optimisation globale des LLMs)
+## Objectives
+
+- Simulate an intelligent system inspired by nature.
+- Understand an optimization algorithm.
+- Solve a complex problem (such as the TSP / Travelling Salesman Problem).
 
 ---
 
-## Arborescence  
+## Real-World Applications
 
-~~~
+- Path optimization (GPS, delivery services).
+- Telecommunications networks (routing).
+  > I am including routing here because I am studying Networks and Telecommunications (R&T) XD.
+- Logistics.
+- Artificial intelligence (global optimization of LLMs).
+
+---
+
+## Project Directory Structure
+
+```text
 AntColonyOptimization-ACO/
 │
 ├── main.py
@@ -166,18 +180,21 @@ AntColonyOptimization-ACO/
 └── docs/
     ├── formuleACO.pdf
     └── documentationProjet.pdf
-~~~
+```
 
-#### Explication
-* Exécutable -> releases/
-* Code        -> modules/
-* Entrée -> main.py
-* Données -> acoData.csv
-* Ressources  -> assets/
-* Théorie     -> docs/
-* Documentation  -> README.md
+### Directory Explanation
 
-## Prérequis
+- Executables -> `releases/`
+- Source code -> `modules/`
+- Entry point -> `main.py`
+- Data -> `acoData.csv`
+- Resources -> `assets/`
+- Theory and documentation -> `docs/`
+- Project documentation -> `README.md`
+
+---
+
+## Requirements
 
 ### Python
 
@@ -185,85 +202,92 @@ AntColonyOptimization-ACO/
 - NumPy
 - Matplotlib
 
-Les dépendances peuvent être installées avec :
+Dependencies can be installed using:
 
 ```bash
-pip install <nom_de_la_dependance>
+pip install <dependency_name>
 ```
 
-### Utilisation avec Python
+### Running with Python
 
-Après avoir installé Python, se placer dans le dossier du projet  et l'éxécuter:
+After installing Python, navigate to the project directory and run:
 
 ```bash
-cd <nom_du_repertoire>
+cd <directory_name>
 
 python main.py
 ```
 
+---
 
-## GROSSO MODO
-Des fourmis explorent un chemin( plusieurs villes).
+## IN A NUTSHELL
 
-Elles laissent des traces.
-Les bonnes solutions sont renforcées.
-Le système finit par trouver un bon chemin sans être programmé pour ça.
+Ants explore paths between several cities.
 
-## Notes annexe
+They leave pheromone trails.
 
-### Dépot GITHUB
+Good solutions are reinforced.
 
+The system eventually finds a good path without being explicitly programmed with that solution.
 
-Pour récupérer le projet :
+---
+
+## Additional Notes
+
+### GitHub Repository
+
+To retrieve the project:
 
 ```bash
-git clone https://github.com/DEPOURSONIAC/AntColonyOptimization.git
+git clone https://github.com/DEPOURSONIAC/ant_colony_optimization.git
 ```
 
+---
 
-### Exécution / téléchargement
+### Execution / Download
 
-#### Cas 1 : Linux / Mac OS
-Une version compilée pour Linux est disponible dans le projet.
+#### Case 1: Linux / macOS
 
-**Création de l'exécutable :**
+A compiled Linux version is available in the project.
+
+**Building the executable:**
 
 ```bash
 cd releases/linux
 chmod +x install.sh && ./install.sh
 ```
 
-**Pour le lancer :**
+**Running the executable:**
 
 ```bash
 cd releases/linux
 ./ACO
 ```
 
-#### Cas 2 : Windows
+#### Case 2: Windows
 
-Une version compilée pour Windows est disponible dans le projet.
+A compiled Windows version is available in the project.
 
-**Création de l'exécutable :**
+**Building the executable:**
 
 ```powershell
 pip3 install pyinstaller
 pyinstaller --onefile --icon="assets/logo.ico" --name ACO main.py
-# ou
+# or
 pyinstaller --onefile --icon="assets/logo.ico" --name ACO --distpath releases/windows main.py
 ```
 
-**Après téléchargement :**
+**After downloading:**
 
-Lancer simplement l'exécutable :
+Simply run the executable:
 
 ```powershell
 .\ACO.exe
 ```
 
+---
 
-### Auteurs
+### Authors
 
-* Louis LE CAILL, étudiant en prépa
-
-* DEPOURSONIAC, étudiant en R&T parcours cyber
+- **Louis LE CAILL** — Preparatory class student.
+- **DEPOURSONIAC** — Networks and Telecommunications (R&T) student, Cybersecurity track.
